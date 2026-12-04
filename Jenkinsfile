@@ -1,7 +1,11 @@
 
 pipeline {
     agent any
-
+    environment {
+        DB_URL = 'jdbc:mysql://127.0.0.1:3306/autoloc_atelier2'
+        DB_USERNAME = 'autoloc'
+        DB_PASSWORD = credentials('autoloc-db-password')
+    }
     stages {
 
         stage('1 - Checkout') {
