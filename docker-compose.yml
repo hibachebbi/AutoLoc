@@ -1,0 +1,54 @@
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: autoloc-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: autoloc_atelier2
+      MYSQL_USER: autoloc
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - autoloc-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: autoloc-backend:1.0
+    container_name: autoloc-backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/autoloc_atelier2
+      DB_USERNAME: autoloc
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8081:8081"
+    networks:
+      - autoloc-network
+
+  frontend:
+    image: autoloc-frontend:1.0
+    container_name: autoloc-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    networks:
+      - autoloc-network
+
+volumes:
+  mysql_data:
+
+networks:
+  autoloc-network:
+    driver: bridge

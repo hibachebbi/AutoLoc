@@ -1,0 +1,307 @@
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">A</span>
+      <span>AutoLoc</span>
+    </div>
+
+    <p class="menu-label">MENU PRINCIPAL</p>
+
+    <nav>
+      <a class="nav-link active" href="#dashboard">▦ Tableau de bord</a>
+      <a class="nav-link" href="#vehicules">🚗 Véhicules</a>
+      <a class="nav-link" href="#reservations">📅 Réservations</a>
+      <a class="nav-link" href="#clients">👥 Clients</a>
+      <a class="nav-link" href="#employes" (click)="goToSection('employes'); $event.preventDefault()">👤 Employés</a>
+      <a class="nav-link" href="#agences" (click)="goToSection('agences'); $event.preventDefault()">🏢 Agences</a>
+      <a class="nav-link" href="#paiements">💳 Paiements</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>AutoLoc Management</span>
+      <small>Version 1.0</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GESTION AUTOMOBILE</p>
+        <h1>Tableau de bord</h1>
+      </div>
+      <div class="profile">
+        <div class="avatar">A</div>
+        <div>
+          <strong>Administrateur</strong>
+          <small>Gestionnaire</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p>Bienvenue sur AutoLoc 👋</p>
+        <h2>Gérez votre activité en toute simplicité.</h2>
+        <span>Retrouvez ici les informations principales de votre agence.</span>
+      </div>
+      <div class="welcome-car">🚘</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Véhicules</span>
+        <strong>--</strong>
+        <small>Parc automobile</small>
+      </article>
+      <article class="stat-card">
+        <span>Réservations</span>
+        <strong>--</strong>
+        <small>Réservations enregistrées</small>
+      </article>
+      <article class="stat-card">
+        <span>Clients</span>
+        <strong>--</strong>
+        <small>Clients enregistrés</small>
+      </article>
+      <article class="stat-card">
+        <span>Agences</span>
+        <strong>--</strong>
+        <small>Agences disponibles</small>
+      </article>
+    </section>
+
+    
+<section class="content-section" id="vehicules">
+  <div class="section-heading">
+    <div>
+      <h2>Gestion des véhicules</h2>
+      <p>Consultez votre parc automobile.</p>
+    </div>
+    <span class="api-tag">API /api/vehicules</span>
+  </div>
+
+  <p *ngIf="vehicules.length === 0">
+    Aucun véhicule enregistré.
+  </p>
+
+  <table *ngIf="vehicules.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Immatriculation</th>
+        <th>Marque</th>
+        <th>Modèle</th>
+        <th>Catégorie</th>
+        <th>Tarif journalier</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let vehicule of vehicules">
+        <td>{{ vehicule.idVehicule }}</td>
+        <td>{{ vehicule.immatriculation }}</td>
+        <td>{{ vehicule.marque }}</td>
+        <td>{{ vehicule.modele }}</td>
+        <td>{{ vehicule.categorie }}</td>
+        <td>{{ vehicule.tarifJournalier }}</td>
+        <td>{{ vehicule.statut }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+    <section class="content-section" id="reservations">
+  <div class="section-heading">
+    <div>
+      <h2>Gestion des réservations</h2>
+      <p>Consultez la liste des réservations enregistrées.</p>
+    </div>
+    <span class="api-tag">API /api/reservations</span>
+  </div>
+
+  <p *ngIf="reservations.length === 0">
+    Aucune réservation enregistrée.
+  </p>
+
+  <table *ngIf="reservations.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Date début</th>
+        <th>Date fin</th>
+        <th>Statut</th>
+        <th>Client</th>
+        <th>Véhicule</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let reservation of reservations">
+        <td>{{ reservation.idReservation }}</td>
+        <td>{{ reservation.dateDebut }}</td>
+        <td>{{ reservation.dateFin }}</td>
+        <td>{{ reservation.statut }}</td>
+        <td>
+          {{ reservation.client?.prenom || '-' }}
+          {{ reservation.client?.nom || '' }}
+        </td>
+        <td>
+          {{ reservation.vehicule?.marque || '-' }}
+          {{ reservation.vehicule?.modele || '' }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+    <section class="content-section" id="clients">
+  <div class="section-heading">
+    <div>
+      <h2>Gestion des clients</h2>
+      <p>Consultez la liste des clients enregistrés.</p>
+    </div>
+    <span class="api-tag">API /api/clients</span>
+  </div>
+
+  <p *ngIf="clients.length === 0">
+    Aucun client enregistré.
+  </p>
+
+  <table *ngIf="clients.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Numéro de permis</th>
+        <th>Date d'inscription</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let client of clients">
+        <td>{{ client.idClient }}</td>
+        <td>{{ client.nom }}</td>
+        <td>{{ client.prenom }}</td>
+        <td>{{ client.email }}</td>
+        <td>{{ client.telephone }}</td>
+        <td>{{ client.numPermis }}</td>
+        <td>{{ client.dateInscription }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="content-section" id="employes">
+  <div class="section-heading">
+    <div>
+      <h2>Gestion des employés</h2>
+      <p>Consultez la liste des employés enregistrés.</p>
+    </div>
+    <span class="api-tag">API /api/employes</span>
+  </div>
+
+  <p *ngIf="employes.length === 0">Aucun employé enregistré.</p>
+
+  <table *ngIf="employes.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Rôle</th>
+        <th>ID Agence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employe of employes">
+        <td>{{ employe.idEmploye }}</td>
+        <td>{{ employe.nom }}</td>
+        <td>{{ employe.prenom }}</td>
+        <td>{{ employe.role }}</td>
+        <td>{{ employe.agence?.idAgence || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+    <section class="content-section" id="agences">
+  <div class="section-heading">
+    <div>
+      <h2>Agences</h2>
+      <p>Consultez vos agences.</p>
+    </div>
+    <span class="api-tag">API /api/agences</span>
+  </div>
+
+  <p *ngIf="erreur">{{ erreur }}</p>
+
+  <p *ngIf="!erreur && agences.length === 0">
+    Aucune agence enregistrée.
+  </p>
+
+  <table *ngIf="agences.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Ville</th>
+        <th>Adresse</th>
+        <th>Téléphone</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let agence of agences">
+        <td>{{ agence.idAgence }}</td>
+        <td>{{ agence.nom }}</td>
+        <td>{{ agence.ville }}</td>
+        <td>{{ agence.adresse }}</td>
+        <td>{{ agence.telephone }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+    <section class="content-section" id="paiements">
+  <div class="section-heading">
+    <div>
+      <h2>Gestion des paiements</h2>
+      <p>Consultez la liste des paiements enregistrés.</p>
+    </div>
+    <span class="api-tag">API /api/paiements</span>
+  </div>
+
+  <p *ngIf="paiements.length === 0">
+    Aucun paiement enregistré.
+  </p>
+
+  <table *ngIf="paiements.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Montant</th>
+        <th>Date de paiement</th>
+        <th>Mode de paiement</th>
+        <th>ID Contrat</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let paiement of paiements">
+        <td>{{ paiement.idPaiement }}</td>
+        <td>{{ paiement.montant }}</td>
+        <td>{{ paiement.datePaiement }}</td>
+        <td>{{ paiement.modePaiement }}</td>
+        <td>{{ paiement.contrat?.idContrat || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+  </main>
+</div>
