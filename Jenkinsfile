@@ -72,7 +72,31 @@ pipeline {
                 '''
             }
         }
+        
+
+        stage('8 - Deploy AutoLoc') {
+            steps {
+                echo 'Deploiement de AutoLoc avec Docker Compose'
+
+                withCredentials([
+                    string(credentialsId: 'autoloc-mysql-root-password', variable: 'MYSQL_ROOT_PASSWORD')
+                ]) {
+                    sh '''
+                        set +x
+
+                        echo "$DOCKERHUB_CREDENTIALS_PSW" | docker login -u "$DOCKERHUB_CREDENTIALS_USR" --password-stdin
+
+                        docker compose -p autoloc pull backend frontend
+
+                        docker compose -p autoloc up -d --no-deps backend frontend
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
+
 
     post {
         success {

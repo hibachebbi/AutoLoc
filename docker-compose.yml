@@ -20,7 +20,7 @@ services:
       retries: 10
 
   backend:
-    image: autoloc-backend:1.0
+    image: hibachebbi/autoloc-backend:1.0
     container_name: autoloc-backend
     restart: always
     depends_on:
@@ -36,7 +36,7 @@ services:
       - autoloc-network
 
   frontend:
-    image: autoloc-frontend:1.0
+    image: hibachebbi/autoloc-frontend:1.0
     container_name: autoloc-frontend
     restart: always
     depends_on:
